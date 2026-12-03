@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>U 파닉스 게임</title>
+<style>
+:root{--bg:#fffaf0;--card:#fff;--tx:#2b2b3a;--sub:#6b6b80;--sh:#ff9f43;--lg:#6c5ce7;--ok:#2ecc71;--bd:#e8e2d4;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1c1b26;--card:#292838;--tx:#f1f0f7;--sub:#a9a8bd;--bd:#3d3b52}}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;line-height:1.5}
+main{max-width:640px;margin:0 auto;padding:16px}
+h1{font-size:1.5rem;text-align:center;margin:8px 0}
+.tabs{display:flex;gap:8px;margin:12px 0}
+.tabs button{flex:1;padding:12px;border:2px solid var(--bd);background:var(--card);color:var(--tx);border-radius:14px;font-size:1rem;font-weight:700;cursor:pointer}
+.tabs button.on{background:var(--lg);border-color:var(--lg);color:#fff}
+.box{background:var(--card);border:2px solid var(--bd);border-radius:18px;padding:16px;margin-bottom:16px}
+.box h2{margin:0 0 4px;font-size:1.2rem}
+.box p{margin:4px 0 12px;color:var(--sub)}
+.short{border-color:var(--sh)}.long{border-color:var(--lg)}
+.big{font-size:3rem;font-weight:800;text-align:center;margin:4px 0}
+.short .big{color:var(--sh)}.long .big{color:var(--lg)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.w{background:var(--bg);border:2px solid var(--bd);border-radius:14px;padding:8px 2px;text-align:center;cursor:pointer;color:var(--tx);font:inherit}
+.w:active{transform:scale(.95)}
+.w .e{font-size:2rem;display:block}
+.w b{font-size:.95rem}
+.w b i{font-style:normal;text-decoration:underline;font-size:1.05rem}
+.short .w b i{color:var(--sh)}.long .w b i{color:var(--lg)}
+.btn{display:block;width:100%;padding:14px;border:0;border-radius:14px;background:var(--ok);color:#fff;font-size:1.1rem;font-weight:800;cursor:pointer;margin-top:8px}
+.btn.alt{background:var(--lg)}
+.row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.chip{flex:1;padding:8px;border:2px solid var(--bd);background:var(--card);color:var(--tx);border-radius:12px;font-weight:700;cursor:pointer;min-width:90px}
+.chip.on{border-color:var(--lg);background:var(--lg);color:#fff}
+.stat{display:flex;justify-content:space-around;font-weight:700;margin:8px 0 12px}
+.mem{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.c{aspect-ratio:3/4;perspective:600px;border:0;background:none;padding:0;cursor:pointer}
+.in{position:relative;width:100%;height:100%;transition:transform .4s;transform-style:preserve-3d}
+.c.f .in{transform:rotateY(180deg)}
+.fc,.bk{position:absolute;inset:0;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;backface-visibility:hidden;border:2px solid var(--bd)}
+.bk{background:linear-gradient(135deg,var(--lg),var(--sh));color:#fff;font-size:1.8rem;font-weight:800}
+.fc{background:var(--card);transform:rotateY(180deg);color:var(--tx)}
+.fc .e{font-size:2rem}.fc b{font-size:.95rem}
+.c.m .fc{border-color:var(--ok);background:rgba(46,204,113,.18)}
+.fc.s{border-color:var(--sh)}.fc.l{border-color:var(--lg)}
+#win{display:none;text-align:center;font-size:1.3rem;font-weight:800;padding:12px;color:var(--ok)}
+.hide{display:none}
+#vsb{display:flex;justify-content:space-around;align-items:center;background:var(--card);border:2px solid var(--bd);border-radius:14px;padding:8px;font-weight:700;margin:8px 0 12px}
+#vsb b{font-size:1.3rem;color:var(--lg)}
+#tn{padding:4px 10px;border-radius:10px;background:var(--ok);color:#fff}
+#tn.ai{background:var(--sh)}
+</style>
+</head>
+<body>
+<main>
+<h1>🔤 U 파닉스 게임</h1>
+<div class="tabs"><button id="t1" class="on">1. 파닉스 배우기</button><button id="t2">2. 메모리 게임</button></div>
+
+<section id="learn">
+ <div class="box short"><div class="big">u = /ʌ/ "어"</div>
+  <h2>짧은 u (Short u)</h2>
+  <p>입을 작게 벌리고 짧게 "어!" 하고 소리 내요. 단어를 눌러서 들어 보세요.</p>
+  <div class="grid" id="gs"></div></div>
+ <div class="box long"><div class="big">u = /juː/ "유~"</div>
+  <h2>긴 u (Long u)</h2>
+  <p>알파벳 이름처럼 길게 "유~" 하고 소리 내요. 끝의 e(마법의 e)가 u를 길게 만들어 줘요.</p>
+  <div class="grid" id="gl"></div></div>
+ <div class="box"><h2>🧠 기억하기</h2>
+  <p style="margin:0">cup 처럼 u 하나 + 자음 → <b style="color:var(--sh)">어</b><br>cube 처럼 u + 자음 + e → <b style="color:var(--lg)">유~</b></p></div>
+ <button class="btn" id="go">게임하러 가기 🎮</button>
+</section>
+
+<section id="game" class="hide">
+ <div class="row" id="pl">
+  <button class="chip on" data-p="1">👤 혼자 하기</button>
+  <button class="chip" data-p="2">🤖 클로드와 1:1</button>
+ </div>
+ <div class="row" id="modes">
+  <button class="chip on" data-m="all">섞어서</button>
+  <button class="chip" data-m="s">짧은 u</button>
+  <button class="chip" data-m="l">긴 u</button>
+ </div>
+ <div id="vsb" class="hide"><span id="tn"></span><span>👤 나 <b id="sme">0</b></span><span>🤖 클로드 <b id="sai">0</b></span></div>
+ <div class="stat"><span>시도 <span id="mv">0</span></span><span>맞춘 쌍 <span id="pr">0</span>/6</span></div>
+ <div class="mem" id="board"></div>
+ <div id="win">🎉 모두 맞췄어요! (<span id="fm"></span>번 만에)</div>
+ <button class="btn alt" id="again">🔄 다시 하기 (새 카드)</button>
+</section>
+</main>
+<script>
+const S=[["bus","🚌"],["cup","🥤"],["sun","☀️"],["duck","🦆"],["bug","🐛"],["nut","🥜"],["drum","🥁"],["truck","🚚"]];
+const L=[["cube","🧊"],["unicorn","🦄"],["music","🎵"],["cute","🥰"],["huge","🐘"],["June","📅"],["tube","🧪"],["rule","📏"]];
+const hl=w=>w.replace(/u/i,m=>"<i>"+m+"</i>");
+function say(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=.8;speechSynthesis.speak(u)}catch(e){}}
+function fill(id,arr){const g=document.getElementById(id);arr.forEach(([w,e])=>{const b=document.createElement("button");b.className="w";b.innerHTML='<span class="e">'+e+'</span><b>'+hl(w)+'</b>';b.onclick=()=>say(w);g.appendChild(b)})}
+fill("gs",S);fill("gl",L);
+const $=id=>document.getElementById(id);
+function tab(n){$("learn").classList.toggle("hide",n!==1);$("game").classList.toggle("hide",n!==2);$("t1").classList.toggle("on",n===1);$("t2").classList.toggle("on",n===2);if(n===2&&!$("board").children.length)start()}
+$("t1").onclick=()=>tab(1);$("t2").onclick=()=>tab(2);$("go").onclick=()=>tab(2);
+let mode="all",first=null,lock=false,moves=0,pairs=0;
+let vs=false,turn="me",sc={me:0,ai:0},seen=[],gid=0;
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+function ui(){$("vsb").classList.toggle("hide",!vs);$("sme").textContent=sc.me;$("sai").textContent=sc.ai;const t=$("tn");t.textContent=turn==="me"?"내 차례!":"클로드 차례… 🤔";t.className=turn==="ai"?"ai":""}
+document.querySelectorAll("#pl .chip").forEach(c=>c.onclick=()=>{vs=c.dataset.p==="2";document.querySelectorAll("#pl .chip").forEach(x=>x.classList.toggle("on",x===c));start()});
+function aiMove(){
+ if(!vs||turn!=="ai"||pairs===6)return;
+ const g=gid;
+ setTimeout(()=>{
+  if(g!==gid)return;
+  const open=()=>[...document.querySelectorAll(".c:not(.m):not(.f)")];
+  const o=open(),known=seen.filter(x=>o.includes(x));
+  let a=null,b=null;
+  for(const x of known){const y=known.find(z=>z!==x&&z.dataset.w===x.dataset.w);if(y){a=x;b=y;break}}
+  if(!a){const un=o.filter(x=>!known.includes(x));a=rnd(un.length?un:o)}
+  flip(a,"ai");
+  setTimeout(()=>{
+   if(g!==gid)return;
+   if(!b){const p=known.find(z=>z!==a&&z.dataset.w===a.dataset.w);if(p)b=p;else{const r=open();const un=r.filter(x=>!known.includes(x));b=rnd(un.length?un:r)}}
+   flip(b,"ai");
+  },1100);
+ },900);
+}
+document.querySelectorAll("#modes .chip").forEach(c=>c.onclick=()=>{mode=c.dataset.m;document.querySelectorAll("#modes .chip").forEach(x=>x.classList.toggle("on",x===c));start()});
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function start(){
+ gid++;seen=[];turn="me";sc={me:0,ai:0};ui();
+ first=null;lock=false;moves=0;pairs=0;$("mv").textContent=0;$("pr").textContent=0;$("win").style.display="none";
+ const s=S.map(x=>[...x,"s"]),l=L.map(x=>[...x,"l"]);
+ let pool=mode==="s"?s:mode==="l"?l:[...shuf(s).slice(0,3),...shuf(l).slice(0,3)];
+ pool=shuf(pool).slice(0,6);
+ const cards=shuf(pool.flatMap(([w,e,t])=>[{w,e,t,k:"p"},{w,e,t,k:"w"}]));
+ const bd=$("board");bd.innerHTML="";
+ cards.forEach(d=>{const c=document.createElement("button");c.className="c";c.dataset.w=d.w;
+  const face=d.k==="p"?'<span class="e">'+d.e+'</span>':'<b>'+hl(d.w)+'</b>';
+  c.innerHTML='<div class="in"><div class="bk">?</div><div class="fc '+d.t+'">'+face+'</div></div>';
+  c.onclick=()=>flip(c);bd.appendChild(c)});
+}
+function flip(c,by){
+ if(lock||c.classList.contains("f"))return;
+ if(vs&&turn==="ai"&&by!=="ai")return;
+ c.classList.add("f");say(c.dataset.w);
+ if(Math.random()<.75&&!seen.includes(c))seen.push(c);
+ if(!first){first=c;return}
+ moves++;$("mv").textContent=moves;
+ const g=gid;
+ if(first.dataset.w===c.dataset.w){
+  first.classList.add("m");c.classList.add("m");first=null;pairs++;$("pr").textContent=pairs;
+  if(vs){sc[turn]++;ui()}
+  if(pairs===6){setTimeout(()=>{
+   let m="🎉 모두 맞췄어요! ("+moves+"번 만에)";
+   if(vs)m=sc.me>sc.ai?"🎉 내가 이겼어요! "+sc.me+" : "+sc.ai:sc.me<sc.ai?"🤖 클로드가 이겼어요! "+sc.me+" : "+sc.ai+" — 다시 도전!":"🤝 무승부! "+sc.me+" : "+sc.ai;
+   $("win").textContent=m;$("win").style.display="block"},500)}
+  else if(vs&&turn==="ai")aiMove();
+ }else{
+  lock=true;const a=first;first=null;
+  setTimeout(()=>{
+   if(g!==gid)return;
+   a.classList.remove("f");c.classList.remove("f");lock=false;
+   if(vs){turn=turn==="me"?"ai":"me";ui();if(turn==="ai")aiMove()}
+  },1000);
+ }
+}
+$("again").onclick=start;
+</script>
+</body>
+</html>
